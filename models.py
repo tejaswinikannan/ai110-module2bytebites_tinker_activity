@@ -1,4 +1,5 @@
 # FoodItem: a single menu item (price, category, popularity) that can be added to a Transaction.
+# Menu: the full collection of FoodItems, filterable by category.
 # Transaction: one purchase event for a customer; aggregates FoodItems and computes total cost.
 # PurchaseHistory: store of past Transactions, queryable by customer id.
 # Customer: identifies who made purchases, referenced by PurchaseHistory and Transaction.
@@ -19,6 +20,23 @@ class FoodItem:
 
     def get_price(self) -> float:
         return self._price
+
+    def get_category(self) -> str:
+        return self._category
+
+
+class Menu:
+    def __init__(self):
+        self._items: List[FoodItem] = []
+
+    def add_item(self, item: FoodItem) -> None:
+        self._items.append(item)
+
+    def get_all_items(self) -> List[FoodItem]:
+        return list(self._items)
+
+    def filter_by_category(self, category: str) -> List[FoodItem]:
+        return [item for item in self._items if item.get_category() == category]
 
 
 class Transaction:
